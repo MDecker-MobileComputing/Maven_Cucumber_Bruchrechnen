@@ -3,10 +3,12 @@ name: FatJar bauen
 on:
   push:
     branches: [ "master" ]
+  workflow_dispatch:
 
 jobs:
   job-fatjar:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
     - name: Git-Repo auschecken
       uses: actions/checkout@v7
